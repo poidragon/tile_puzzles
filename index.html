@@ -47,6 +47,8 @@
     box-shadow: 0 0 0 1px #000;
     transition: transform 0.12s ease-out;
   }
+  /* Tiles in the grid sit flush, so the outline would draw seams. */
+  .tile.placed { box-shadow: none; }
   .tile.dragging {
     cursor: grabbing;
     box-shadow: 0 6px 18px #000a;
@@ -122,6 +124,7 @@ function place(tile) {
     x = clamp(originX + tile.x * size, 0, stage.clientWidth - size);
     y = clamp(originY + tile.y * size, 0, stage.clientHeight - size);
   }
+  tile.el.classList.toggle("placed", tile.cell !== null);
   tile.el.style.width = tile.el.style.height = `${size}px`;
   tile.el.style.transform = `translate(${x}px, ${y}px) rotate(${tile.rot}deg)`;
 }
